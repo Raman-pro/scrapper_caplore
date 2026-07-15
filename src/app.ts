@@ -1,0 +1,31 @@
+import { loadConfig } from "./config/env.js";
+import { createLogger } from "./config/logger.js";
+import { createPool } from "./db/pool.js";
+import { ArticleQueue } from "./queue/article-queue.js";
+import { FEEDS } from "./ingestion/sources.js";
+import { createAdapters } from "./ingestion/adapters/index.js";
+import { IngestionPipeline } from "./ingestion/ingestion-pipeline.js";
+import { ScraperWorker } from "./scraper/scraper-worker.js";
+
+export function createApp() {
+  const config = loadConfig();
+  const logger = createLogger(config.logLevel);
+  const pool = createPool(config);
+  const queue = new ArticleQueue(pool);
+
+  return {
+    config,
+    logger,
+    pool,
+    queue,
+    ingestionPipeline: new IngestionPipeline(
+      queue,
+      FEEDS,
+      createAdapters(),
+      undefined,
+      undefined,
+      logger
+    ),
+    scraperWorker: new ScraperWorker(queue, config, logger)
+  };
+}
