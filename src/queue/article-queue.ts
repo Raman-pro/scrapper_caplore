@@ -132,4 +132,17 @@ export class ArticleQueue {
       [id, error]
     );
   }
+
+  async getLatestPublishedDate(category: string): Promise<Date | null> {
+    const result = await this.pool.query(
+      `
+        SELECT MAX(published_date) as max_date
+        FROM articles
+        WHERE category = $1
+      `,
+      [category]
+    );
+    const maxDate = result.rows[0]?.max_date;
+    return maxDate ? new Date(maxDate) : null;
+  }
 }

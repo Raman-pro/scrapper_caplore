@@ -23,7 +23,6 @@ export function createApp() {
       FEEDS,
       createAdapters(),
       undefined,
-      undefined,
       logger
     ),
     scraperWorker: new ScraperWorker(queue, config, logger)

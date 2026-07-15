@@ -1,13 +1,17 @@
 import { IngestionPipeline } from "../../src/ingestion/ingestion-pipeline.js";
-import { MicroCache } from "../../src/ingestion/micro-cache.js";
 import type { ArticleMetadata, FeedAdapter, FeedDefinition, Fetcher } from "../../src/types.js";
 
 class QueueStub {
   enqueued: ArticleMetadata[] = [];
+  latestDate: Date | null = null;
 
   async enqueueMany(articles: ArticleMetadata[]): Promise<number> {
     this.enqueued.push(...articles);
     return articles.length;
+  }
+
+  async getLatestPublishedDate(category: string): Promise<Date | null> {
+    return this.latestDate;
   }
 }
 
@@ -18,9 +22,9 @@ const feed: FeedDefinition = {
 };
 
 const articles: ArticleMetadata[] = [
-  { _id: "livemint_3", title: "Three", link: "https://example.com/3", publishedDate: null, category: feed.category },
-  { _id: "livemint_2", title: "Two", link: "https://example.com/2", publishedDate: null, category: feed.category },
-  { _id: "livemint_1", title: "One", link: "https://example.com/1", publishedDate: null, category: feed.category }
+  { _id: "livemint_3", title: "Three", link: "https://example.com/3", publishedDate: new Date("2026-07-15T12:00:00Z"), category: feed.category },
+  { _id: "livemint_2", title: "Two", link: "https://example.com/2", publishedDate: new Date("2026-07-15T11:00:00Z"), category: feed.category },
+  { _id: "livemint_1", title: "One", link: "https://example.com/1", publishedDate: new Date("2026-07-15T10:00:00Z"), category: feed.category }
 ];
 
 const adapter: FeedAdapter = {
@@ -39,7 +43,6 @@ describe("IngestionPipeline", () => {
       queue as never,
       [feed],
       new Map([["livemint", adapter]]),
-      new MicroCache(),
       fetcher
     );
 
@@ -52,16 +55,14 @@ describe("IngestionPipeline", () => {
     ]);
   });
 
-  it("short-circuits when an id is already cached", async () => {
+  it("stops checking when an article's date is older than or equal to the latest processed date", async () => {
     const queue = new QueueStub();
-    const cache = new MicroCache();
-    cache.update(feed.category, ["livemint_2"]);
+    queue.latestDate = new Date("2026-07-15T11:00:00Z");
 
     const pipeline = new IngestionPipeline(
       queue as never,
       [feed],
       new Map([["livemint", adapter]]),
-      cache,
       fetcher
     );
 

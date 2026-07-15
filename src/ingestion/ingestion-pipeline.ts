@@ -2,7 +2,6 @@ import type { Logger } from "../config/logger.js";
 import type { ArticleQueue } from "../queue/article-queue.js";
 import type { ArticleMetadata, FeedAdapter, FeedDefinition, Fetcher } from "../types.js";
 import { FetchHttpClient } from "../utils/http.js";
-import { MicroCache } from "./micro-cache.js";
 
 export interface IngestionRunResult {
   feedsProcessed: number;
@@ -15,7 +14,6 @@ export class IngestionPipeline {
     private readonly queue: ArticleQueue,
     private readonly feeds: FeedDefinition[],
     private readonly adapters: Map<FeedDefinition["publisher"], FeedAdapter>,
-    private readonly microCache = new MicroCache(),
     private readonly fetcher: Fetcher = new FetchHttpClient(),
     private readonly logger?: Logger
   ) {}
@@ -36,10 +34,10 @@ export class IngestionPipeline {
       this.logger?.info({ feed }, "Fetching feed");
       const xml = await this.fetcher.fetchText(feed.url);
       const articles = adapter.parseFeed(xml, feed);
-      const newArticles = this.selectNewArticles(feed.category, articles);
-      const queued = await this.queue.enqueueMany(newArticles);
 
-      this.microCache.update(feed.category, articles.map((article) => article._id));
+      const latestPublishedDate = await this.queue.getLatestPublishedDate(feed.category);
+      const newArticles = this.selectNewArticles(articles, latestPublishedDate);
+      const queued = await this.queue.enqueueMany(newArticles);
 
       result.feedsProcessed += 1;
       result.parsedArticles += articles.length;
@@ -54,14 +52,14 @@ export class IngestionPipeline {
     return result;
   }
 
-  private selectNewArticles(category: string, articles: ArticleMetadata[]): ArticleMetadata[] {
-    if (this.microCache.isEmpty(category)) {
+  private selectNewArticles(articles: ArticleMetadata[], latestPublishedDate: Date | null): ArticleMetadata[] {
+    if (!latestPublishedDate) {
       return articles;
     }
 
     const selected: ArticleMetadata[] = [];
     for (const article of articles) {
-      if (this.microCache.has(category, article._id)) {
+      if (article.publishedDate && article.publishedDate.getTime() <= latestPublishedDate.getTime()) {
         break;
       }
 
