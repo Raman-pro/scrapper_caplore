@@ -23,7 +23,8 @@ export function createApp() {
       FEEDS,
       createAdapters(),
       undefined,
-      logger
+      logger,
+      config.semanticThreshold
     ),
     scraperWorker: new ScraperWorker(queue, config, logger)
   };

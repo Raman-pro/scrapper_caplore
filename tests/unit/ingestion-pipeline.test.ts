@@ -1,9 +1,15 @@
+import { vi } from "vitest";
 import { IngestionPipeline } from "../../src/ingestion/ingestion-pipeline.js";
 import type { ArticleMetadata, FeedAdapter, FeedDefinition, Fetcher } from "../../src/types.js";
+
+vi.mock("../../src/utils/embeddings.js", () => ({
+  getEmbedding: async (text: string) => [0.1, 0.2, 0.3]
+}));
 
 class QueueStub {
   enqueued: ArticleMetadata[] = [];
   latestDate: Date | null = null;
+  mockSimilarity = 0.0;
 
   async enqueueMany(articles: ArticleMetadata[]): Promise<number> {
     this.enqueued.push(...articles);
@@ -12,6 +18,21 @@ class QueueStub {
 
   async getLatestPublishedDate(category: string): Promise<Date | null> {
     return this.latestDate;
+  }
+
+  async getHighestSimilarity(
+    embedding: number[],
+    daysLimit: number
+  ): Promise<{ similarity: number; title: string | null; link: string | null }> {
+    return {
+      similarity: this.mockSimilarity,
+      title: "Mock Existing",
+      link: "https://example.com/mock-existing"
+    };
+  }
+
+  async exists(id: string): Promise<boolean> {
+    return false;
   }
 }
 
@@ -69,5 +90,43 @@ describe("IngestionPipeline", () => {
     await pipeline.runOnce();
 
     expect(queue.enqueued.map((article) => article._id)).toEqual(["livemint_3"]);
+  });
+
+  it("drops semantic duplicates whose similarity score exceeds the threshold", async () => {
+    const queue = new QueueStub();
+    // Simulate a high similarity score of 0.9 (exceeds threshold 0.85)
+    queue.mockSimilarity = 0.9;
+
+    const pipeline = new IngestionPipeline(
+      queue as never,
+      [feed],
+      new Map([["livemint", adapter]]),
+      fetcher,
+      undefined,
+      0.85
+    );
+
+    await pipeline.runOnce();
+
+    expect(queue.enqueued).toHaveLength(0);
+  });
+
+  it("skips articles immediately if their exact ID already exists in the database", async () => {
+    const queue = new QueueStub();
+    queue.exists = async (id) => id === "livemint_2";
+
+    const pipeline = new IngestionPipeline(
+      queue as never,
+      [feed],
+      new Map([["livemint", adapter]]),
+      fetcher,
+      undefined,
+      0.85
+    );
+
+    await pipeline.runOnce();
+
+    // livemint_2 is skipped, livemint_3 and livemint_1 are enqueued
+    expect(queue.enqueued.map((article) => article._id)).toEqual(["livemint_3", "livemint_1"]);
   });
 });

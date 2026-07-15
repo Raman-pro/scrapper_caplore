@@ -33,14 +33,22 @@ export class ArticleQueue {
 
     const values: unknown[] = [];
     const placeholders = articles.map((article, index) => {
-      const offset = index * 5;
-      values.push(article._id, article.title, article.link, article.publishedDate, article.category);
-      return `($${offset + 1}, $${offset + 2}, $${offset + 3}, $${offset + 4}, $${offset + 5})`;
+      const offset = index * 6;
+      const embeddingStr = article.embedding ? `[${article.embedding.join(",")}]` : null;
+      values.push(
+        article._id,
+        article.title,
+        article.link,
+        article.publishedDate,
+        article.category,
+        embeddingStr
+      );
+      return `($${offset + 1}, $${offset + 2}, $${offset + 3}, $${offset + 4}, $${offset + 5}, $${offset + 6})`;
     });
 
     const result = await this.pool.query(
       `
-        INSERT INTO articles (_id, title, link, published_date, category)
+        INSERT INTO articles (_id, title, link, published_date, category, title_desc_embedding)
         VALUES ${placeholders.join(", ")}
         ON CONFLICT (_id) DO NOTHING
       `,
@@ -144,5 +152,41 @@ export class ArticleQueue {
     );
     const maxDate = result.rows[0]?.max_date;
     return maxDate ? new Date(maxDate) : null;
+  }
+
+  async getHighestSimilarity(
+    embedding: number[],
+    daysLimit = 2
+  ): Promise<{ similarity: number; title: string | null; link: string | null }> {
+    const embeddingStr = `[${embedding.join(",")}]`;
+    const result = await this.pool.query(
+      `
+        SELECT title, link, (1 - (title_desc_embedding <=> $1)) AS similarity
+        FROM articles
+        WHERE created_at >= NOW() - ($2 * INTERVAL '1 day')
+          AND title_desc_embedding IS NOT NULL
+        ORDER BY title_desc_embedding <=> $1
+        LIMIT 1
+      `,
+      [embeddingStr, daysLimit]
+    );
+
+    const row = result.rows[0];
+    if (!row) {
+      return { similarity: 0, title: null, link: null };
+    }
+    return {
+      similarity: row.similarity !== undefined && row.similarity !== null ? Number(row.similarity) : 0,
+      title: row.title,
+      link: row.link
+    };
+  }
+
+  async exists(id: string): Promise<boolean> {
+    const result = await this.pool.query(
+      "SELECT 1 FROM articles WHERE _id = $1",
+      [id]
+    );
+    return (result.rowCount ?? 0) > 0;
   }
 }

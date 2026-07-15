@@ -6,6 +6,7 @@ export interface ArticleMetadata {
   link: string;
   publishedDate: Date | null;
   category: string;
+  embedding?: number[];
 }
 
 export interface ArticleTask extends ArticleMetadata {

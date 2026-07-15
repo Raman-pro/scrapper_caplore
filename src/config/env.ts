@@ -8,6 +8,7 @@ export interface AppConfig {
   scraperMaxDelayMs: number;
   scraperMaxBackoffMs: number;
   logLevel: string;
+  semanticThreshold: number;
 }
 
 function readInt(name: string, fallback: number): number {
@@ -37,6 +38,9 @@ export function loadConfig(): AppConfig {
     throw new Error("SCRAPER_MIN_DELAY_MS cannot be greater than SCRAPER_MAX_DELAY_MS");
   }
 
+  const semanticThresholdRaw = process.env.SEMANTIC_THRESHOLD;
+  const semanticThreshold = semanticThresholdRaw ? Number.parseFloat(semanticThresholdRaw) : 0.85;
+
   return {
     databaseUrl,
     ingestionIntervalMinutes: readInt("INGESTION_INTERVAL_MINUTES", 15),
@@ -44,6 +48,7 @@ export function loadConfig(): AppConfig {
     scraperMinDelayMs,
     scraperMaxDelayMs,
     scraperMaxBackoffMs: readInt("SCRAPER_MAX_BACKOFF_MS", 300000),
-    logLevel: process.env.LOG_LEVEL ?? "info"
+    logLevel: process.env.LOG_LEVEL ?? "info",
+    semanticThreshold
   };
 }
