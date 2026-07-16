@@ -28,11 +28,14 @@ TypeScript implementation of a PostgreSQL-backed news ingestion and scraping pip
    npm run migrate
    ```
 
-4. Start ingestion or workers:
+4. Start ingestion, workers, or AI brief processor:
 
    ```sh
    npm run ingest
+   # Runs the HTML content scrapers
    npm run worker
+   # Runs the Gemini AI daily briefs synthesizer
+   npm run ai-worker
    ```
 
 ## Scripts
@@ -40,6 +43,7 @@ TypeScript implementation of a PostgreSQL-backed news ingestion and scraping pip
 - `npm run migrate` applies SQL migrations.
 - `npm run ingest` runs the ingestion loop every `INGESTION_INTERVAL_MINUTES`.
 - `npm run worker` drains pending article tasks.
+- `npm run ai-worker` runs the daily briefs AI synthesizer daemon.
 - `npm run smoke:ingest` performs one ingestion run.
 - `npm run smoke:worker` drains until no pending task is available.
 - `npm run typecheck`, `npm run lint`, and `npm test` verify the codebase.
@@ -54,6 +58,7 @@ See `.env.example` for required and optional environment variables. Feed URLs ar
 
 - `ingestion-cron`: single producer process.
 - `scraper-worker`: clustered consumer process.
+- `ai-worker`: single daily briefs AI synthesizer daemon.
 
 Run with:
 
