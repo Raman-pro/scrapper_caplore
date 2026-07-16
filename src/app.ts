@@ -6,6 +6,7 @@ import { FEEDS } from "./ingestion/sources.js";
 import { createAdapters } from "./ingestion/adapters/index.js";
 import { IngestionPipeline } from "./ingestion/ingestion-pipeline.js";
 import { ScraperWorker } from "./scraper/scraper-worker.js";
+import { AiWorker } from "./ai/ai-worker.js";
 
 export function createApp() {
   const config = loadConfig();
@@ -26,6 +27,7 @@ export function createApp() {
       logger,
       config.semanticThreshold
     ),
-    scraperWorker: new ScraperWorker(queue, config, logger)
+    scraperWorker: new ScraperWorker(queue, config, logger),
+    aiWorker: new AiWorker(queue, config, logger)
   };
 }

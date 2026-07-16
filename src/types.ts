@@ -1,4 +1,11 @@
-export type ArticleStatus = "PENDING" | "PROCESSING" | "COMPLETED" | "FAILED";
+export type ArticleStatus =
+  | "PENDING"
+  | "PROCESSING"
+  | "COMPLETED"
+  | "FAILED"
+  | "PENDING_AI"
+  | "PROCESSING_AI"
+  | "FAILED_AI";
 
 export interface ArticleMetadata {
   _id: string;
@@ -12,6 +19,9 @@ export interface ArticleMetadata {
 export interface ArticleTask extends ArticleMetadata {
   status: ArticleStatus;
   retryCount: number;
+  aiRetryCount: number;
+  aiExecutionNote?: string | null;
+  articleContent?: string | null;
 }
 
 export interface FeedDefinition {

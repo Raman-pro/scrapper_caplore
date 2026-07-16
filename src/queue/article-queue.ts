@@ -9,6 +9,9 @@ interface ArticleRow {
   category: string;
   status: ArticleTask["status"];
   retry_count: number;
+  ai_retry_count: number;
+  ai_execution_note?: string | null;
+  article_content?: string | null;
 }
 
 function mapTask(row: ArticleRow): ArticleTask {
@@ -19,7 +22,10 @@ function mapTask(row: ArticleRow): ArticleTask {
     publishedDate: row.published_date,
     category: row.category,
     status: row.status,
-    retryCount: row.retry_count
+    retryCount: row.retry_count,
+    aiRetryCount: row.ai_retry_count,
+    aiExecutionNote: row.ai_execution_note,
+    articleContent: row.article_content
   };
 }
 
@@ -64,7 +70,7 @@ export class ArticleQueue {
     try {
       await client.query("BEGIN");
       const result = await client.query<ArticleRow>(`
-        SELECT _id, title, link, published_date, category, status, retry_count
+        SELECT _id, title, link, published_date, category, status, retry_count, ai_retry_count, ai_execution_note, article_content
         FROM articles
         WHERE status = 'PENDING'
         ORDER BY published_date NULLS LAST, created_at
@@ -83,7 +89,7 @@ export class ArticleQueue {
           UPDATE articles
           SET status = 'PROCESSING', updated_at = NOW()
           WHERE _id = $1
-          RETURNING _id, title, link, published_date, category, status, retry_count
+          RETURNING _id, title, link, published_date, category, status, retry_count, ai_retry_count, ai_execution_note, article_content
         `,
         [row._id]
       );
@@ -102,7 +108,7 @@ export class ArticleQueue {
     await this.pool.query(
       `
         UPDATE articles
-        SET status = 'COMPLETED',
+        SET status = 'PENDING_AI',
             article_content = $2,
             scraped_at = NOW(),
             last_error = NULL,
@@ -189,5 +195,144 @@ export class ArticleQueue {
       [id]
     );
     return (result.rowCount ?? 0) > 0;
+  }
+
+  async claimNextAiTask(): Promise<ArticleTask | null> {
+    const client = await this.pool.connect();
+
+    try {
+      await client.query("BEGIN");
+      const result = await client.query<ArticleRow>(`
+        SELECT _id, title, link, published_date, category, status, retry_count, ai_retry_count, ai_execution_note, article_content
+        FROM articles
+        WHERE status = 'PENDING_AI'
+        ORDER BY published_date NULLS LAST, created_at
+        LIMIT 1
+        FOR UPDATE SKIP LOCKED
+      `);
+
+      const row = result.rows[0];
+      if (!row) {
+        await client.query("COMMIT");
+        return null;
+      }
+
+      const updated = await client.query<ArticleRow>(
+        `
+          UPDATE articles
+          SET status = 'PROCESSING_AI', updated_at = NOW()
+          WHERE _id = $1
+          RETURNING _id, title, link, published_date, category, status, retry_count, ai_retry_count, ai_execution_note, article_content
+        `,
+        [row._id]
+      );
+
+      await client.query("COMMIT");
+      return mapTask(updated.rows[0]);
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
+  async completeAiTask(
+    articleId: string,
+    brief: {
+      category: "Market" | "Sectors" | "Pre-IPO";
+      heading: string;
+      sentiment: "Positive" | "Neutral" | "Negative";
+      summary: string;
+      impact: string;
+      detailedBrief: string;
+    }
+  ): Promise<void> {
+    const client = await this.pool.connect();
+    try {
+      await client.query("BEGIN");
+
+      await client.query(
+        `
+          INSERT INTO ai_daily_briefs (article_id, category, heading, sentiment, summary, impact, detailed_brief, updated_at)
+          VALUES ($1, $2, $3, $4, $5, $6, $7, NOW())
+          ON CONFLICT (article_id) DO UPDATE
+          SET category = EXCLUDED.category,
+              heading = EXCLUDED.heading,
+              sentiment = EXCLUDED.sentiment,
+              summary = EXCLUDED.summary,
+              impact = EXCLUDED.impact,
+              detailed_brief = EXCLUDED.detailed_brief,
+              updated_at = NOW()
+        `,
+        [
+          articleId,
+          brief.category,
+          brief.heading,
+          brief.sentiment,
+          brief.summary,
+          brief.impact,
+          brief.detailedBrief
+        ]
+      );
+
+      await client.query(
+        `
+          UPDATE articles
+          SET status = 'COMPLETED',
+              updated_at = NOW()
+          WHERE _id = $1
+        `,
+        [articleId]
+      );
+
+      await client.query("COMMIT");
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
+  async skipAiTask(articleId: string, note: string): Promise<void> {
+    await this.pool.query(
+      `
+        UPDATE articles
+        SET status = 'COMPLETED',
+            ai_execution_note = $2,
+            updated_at = NOW()
+        WHERE _id = $1
+      `,
+      [articleId, note]
+    );
+  }
+
+  async requeueAiTask(articleId: string, error: string): Promise<void> {
+    await this.pool.query(
+      `
+        UPDATE articles
+        SET status = 'PENDING_AI',
+            ai_retry_count = ai_retry_count + 1,
+            last_error = $2,
+            updated_at = NOW()
+        WHERE _id = $1
+      `,
+      [articleId, error]
+    );
+  }
+
+  async failAiTask(articleId: string, error: string): Promise<void> {
+    await this.pool.query(
+      `
+        UPDATE articles
+        SET status = 'FAILED_AI',
+            ai_retry_count = ai_retry_count + 1,
+            last_error = $2,
+            updated_at = NOW()
+        WHERE _id = $1
+      `,
+      [articleId, error]
+    );
   }
 }

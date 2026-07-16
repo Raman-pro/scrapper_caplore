@@ -22,6 +22,17 @@ module.exports = {
       env: {
         NODE_ENV: "production"
       }
+    },
+    {
+      name: "ai-worker",
+      script: "src/cli/ai-worker.ts",
+      interpreter: "node",
+      interpreter_args: "--import tsx",
+      instances: 1,
+      autorestart: true,
+      env: {
+        NODE_ENV: "production"
+      }
     }
   ]
 };

@@ -9,6 +9,8 @@ export interface AppConfig {
   scraperMaxBackoffMs: number;
   logLevel: string;
   semanticThreshold: number;
+  geminiApiKey?: string;
+  geminiModel: string;
 }
 
 function readInt(name: string, fallback: number): number {
@@ -41,6 +43,9 @@ export function loadConfig(): AppConfig {
   const semanticThresholdRaw = process.env.SEMANTIC_THRESHOLD;
   const semanticThreshold = semanticThresholdRaw ? Number.parseFloat(semanticThresholdRaw) : 0.85;
 
+  const geminiApiKey = process.env.GEMINI_API_KEY;
+  const geminiModel = process.env.GEMINI_MODEL ?? "gemini-2.5-flash";
+
   return {
     databaseUrl,
     ingestionIntervalMinutes: readInt("INGESTION_INTERVAL_MINUTES", 15),
@@ -49,6 +54,8 @@ export function loadConfig(): AppConfig {
     scraperMaxDelayMs,
     scraperMaxBackoffMs: readInt("SCRAPER_MAX_BACKOFF_MS", 300000),
     logLevel: process.env.LOG_LEVEL ?? "info",
-    semanticThreshold
+    semanticThreshold,
+    geminiApiKey,
+    geminiModel
   };
 }

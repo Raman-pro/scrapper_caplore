@@ -9,7 +9,8 @@ const task: ArticleTask = {
   publishedDate: null,
   category: "livemint:news",
   status: "PROCESSING",
-  retryCount: 0
+  retryCount: 0,
+  aiRetryCount: 0
 };
 
 class QueueStub {
