@@ -1,5 +1,6 @@
 import { pipeline } from "@xenova/transformers";
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 let extractor: any = null;
 
 export async function getEmbedding(text: string): Promise<number[]> {

@@ -16,7 +16,7 @@ export interface ArticleTask extends ArticleMetadata {
 
 export interface FeedDefinition {
   publisher: "livemint" | "business_standard";
-  category: string;
+  category?: string;
   url: string;
 }
 

@@ -141,14 +141,15 @@ export class ArticleQueue {
     );
   }
 
-  async getLatestPublishedDate(category: string): Promise<Date | null> {
+  async getLatestPublishedDate(category: string, publisher: string): Promise<Date | null> {
+    const publisherPrefix = `${publisher}_%`;
     const result = await this.pool.query(
       `
         SELECT MAX(published_date) as max_date
         FROM articles
-        WHERE category = $1
+        WHERE category = $1 AND _id LIKE $2
       `,
-      [category]
+      [category, publisherPrefix]
     );
     const maxDate = result.rows[0]?.max_date;
     return maxDate ? new Date(maxDate) : null;

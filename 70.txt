@@ -1,0 +1,132 @@
+{
+    "level": 30,
+    "time": 1784132777489,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+        "title": "RBI clears Rajiv Kumar's appointment as HDFC Bank part-time chairman",
+        "link": "https://www.business-standard.com/industry/banking/rbi-clears-rajiv-kumar-s-appointment-as-hdfc-bank-part-time-chairman-126071501153_1.html"
+    },
+    "existing": {
+        "title": "RBI greenlights three-year term for Rajiv Kumar as HDFC Bank chair",
+        "link": "https://www.livemint.com/companies/rbi-greenlights-three-year-term-for-rajiv-kumar-as-hdfc-bank-chair-11784117480223.html"
+    },
+    "similarity": 0.7014082043104067,
+    "msg": "Semantic duplicate detected. Skipping article."
+} {
+    "level": 30,
+    "time": 1784132777519,
+    "service": "news-ingestion-pipeline",
+    "category": "business_standard:top_stories",
+    "parsed": 11,
+    "selected": 10,
+    "queued": 9,
+    "msg": "Feed processed"
+} {
+    "level": 30,
+    "time": 1784132777519,
+    "service": "news-ingestion-pipeline",
+    "feed": {
+        "publisher": "business_standard",
+        "category": "business_standard:latest",
+        "url": "https://www.business-standard.com/rss/latest.rss"
+    },
+    "msg": "Fetching feed"
+} {
+    "level": 30,
+    "time": 1784132777821,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+        "title": "RBI clears Rajiv Kumar's appointment as HDFC Bank part-time chairman",
+        "link": "https://www.business-standard.com/industry/banking/rbi-clears-rajiv-kumar-s-appointment-as-hdfc-bank-part-time-chairman-126071501153_1.html"
+    },
+    "existing": {
+        "title": "RBI greenlights three-year term for Rajiv Kumar as HDFC Bank chair",
+        "link": "https://www.livemint.com/companies/rbi-greenlights-three-year-term-for-rajiv-kumar-as-hdfc-bank-chair-11784117480223.html"
+    },
+    "similarity": 0.7014082043104067,
+    "msg": "Semantic duplicate detected. Skipping article."
+} {
+    "level": 30,
+    "time": 1784132777852,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+        "title": "RBI approves appointment of Rajiv Kumar as part-time chairman of HDFC Bank",
+        "link": "https://www.business-standard.com/industry/banking/rbi-approves-appointment-of-rajiv-kumar-as-part-time-chairman-of-hdfc-bank-126071501024_1.html"
+    },
+    "existing": {
+        "title": "RBI greenlights three-year term for Rajiv Kumar as HDFC Bank chair",
+        "link": "https://www.livemint.com/companies/rbi-greenlights-three-year-term-for-rajiv-kumar-as-hdfc-bank-chair-11784117480223.html"
+    },
+    "similarity": 0.733385252943293,
+    "msg": "Semantic duplicate detected. Skipping article."
+} {
+    "level": 30,
+    "time": 1784132777924,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+        "title": "Files relating to Kudankulam nuclear power plant exposed in data breach",
+        "link": "https://www.business-standard.com/technology/tech-news/files-relating-to-kudankulam-nuclear-power-plant-exposed-in-data-breach-126071500819_1.html"
+    },
+    "existing": {
+        "title": "Files relating to India’s largest nuclear power plant Kudankulam exposed in data breach",
+        "link": "https://www.livemint.com/news/india/files-relating-to-india-s-largest-nuclear-power-plant-kudankulam-exposed-in-data-breach-11784130660870.html"
+    },
+    "similarity": 0.9520561695098877,
+    "msg": "Semantic duplicate detected. Skipping article."
+} {
+    "level": 30,
+    "time": 1784132778073,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+        "title": "26 employees sue Meta over alleged use of AI to select workers for layoffs",
+        "link": "https://www.business-standard.com/world-news/26-employees-sue-meta-over-alleged-use-of-ai-to-select-workers-for-layoffs-126071500470_1.html"
+    },
+    "existing": {
+        "title": "Meta layoffs: 26 employees sue company over alleged AI bias targeting disabled workers",
+        "link": "https://www.livemint.com/companies/meta-layoffs-26-employees-sue-company-over-alleged-ai-bias-targeting-disabled-workers-11784048435595.html"
+    },
+    "similarity": 0.8678666195710459,
+    "msg": "Semantic duplicate detected. Skipping article."
+} {
+    "level": 30,
+    "time": 1784132778189,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+        "title": "Warren Buffett cuts ties with Gates Foundation after Epstein disclosures",
+        "link": "https://www.business-standard.com/world-news/warren-buffett-ends-gates-foundation-donations-after-epstein-scrutiny-126071500375_1.html"
+    },
+    "existing": {
+        "title": "Warren Buffett removes Gates Foundation from charity list amid Epstein Files controversy",
+        "link": "https://www.livemint.com/companies/people/warren-buffett-removes-gates-foundation-charity-list-amid-epstein-files-controversy-11784031024323.html"
+    },
+    "similarity": 0.7703359078560095,
+    "msg": "Semantic duplicate detected. Skipping article."
+} {
+    "level": 30,
+    "time": 1784132778229,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+        "title": "Don't want E20 fuel? Buy 100% petrol, but pay more: Nitin Gadkari",
+        "link": "https://www.business-standard.com/economy/news/don-t-want-e20-fuel-buy-100-petrol-but-pay-more-nitin-gadkari-126071500345_1.html"
+    },
+    "existing": {
+        "title": "Don't want E20 fuel? Buy 100% petrol, but at a higher price, says Nitin Gadkari",
+        "link": "https://www.livemint.com/news/dont-want-e20-fuel-buy-100-petrol-but-at-a-higher-price-says-nitin-gadkari-11784111477861.html"
+    },
+    "similarity": 0.9729197170569462,
+    "msg": "Semantic duplicate detected. Skipping article."
+} {
+    "level": 30,
+    "time": 1784132778308,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+        "title": "US cuts India tariff threat from 500% to 100% under Russia sanctions bill",
+        "link": "https://www.business-standard.com/economy/news/us-senate-india-tariffs-trump-cut-russia-sanctions-bill-oil-imports-trade-126071500160_1.html"
+    },
+    "existing": {
+        "title": "US bill proposes 100% tariff on Indian goods over Russian oil imports",
+        "link": "https://www.business-standard.com/economy/news/us-bill-proposes-100-tariff-on-indian-goods-over-russian-oil-imports-126071501221_1.html"
+    },
+    "similarity": 0.7315999109506879,
+    "msg": "Semantic duplicate detected. Skipping article."
+}

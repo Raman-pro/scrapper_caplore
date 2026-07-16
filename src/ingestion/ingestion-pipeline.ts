@@ -37,8 +37,7 @@ export class IngestionPipeline {
       const xml = await this.fetcher.fetchText(feed.url);
       const articles = adapter.parseFeed(xml, feed);
 
-      const latestPublishedDate = await this.queue.getLatestPublishedDate(feed.category);
-      const newArticles = this.selectNewArticles(articles, latestPublishedDate);
+      const newArticles = await this.selectNewArticles(articles, feed.publisher);
 
       // Semantic Deduplication
       const uniqueArticles: ArticleMetadata[] = [];
@@ -82,7 +81,7 @@ export class IngestionPipeline {
       result.queuedArticles += queued;
 
       this.logger?.info(
-        { category: feed.category, parsed: articles.length, selected: uniqueArticles.length, queued },
+        { publisher: feed.publisher, parsed: articles.length, selected: uniqueArticles.length, queued },
         "Feed processed"
       );
     }
@@ -90,16 +89,26 @@ export class IngestionPipeline {
     return result;
   }
 
-  private selectNewArticles(articles: ArticleMetadata[], latestPublishedDate: Date | null): ArticleMetadata[] {
-    if (!latestPublishedDate) {
-      return articles;
-    }
-
+  private async selectNewArticles(articles: ArticleMetadata[], publisher: string): Promise<ArticleMetadata[]> {
     const selected: ArticleMetadata[] = [];
+    const categoryCutoffs = new Map<string, Date | null>();
+    const finishedCategories = new Set<string>();
+
     for (const article of articles) {
-      if (article.publishedDate && article.publishedDate.getTime() <= latestPublishedDate.getTime()) {
-        console.log("aah baby I got breaked by date test")
-        break;
+      const category = article.category;
+      if (finishedCategories.has(category)) {
+        continue;
+      }
+
+      if (!categoryCutoffs.has(category)) {
+        const latestDate = await this.queue.getLatestPublishedDate(category, publisher);
+        categoryCutoffs.set(category, latestDate);
+      }
+
+      const cutoffDate = categoryCutoffs.get(category);
+      if (cutoffDate && article.publishedDate && article.publishedDate.getTime() <= cutoffDate.getTime()) {
+        finishedCategories.add(category);
+        continue;
       }
 
       selected.push(article);

@@ -1,0 +1,57 @@
+{
+    "level": 30,
+    "time": 1784132355567,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+        "title": "RBI approves appointment of Rajiv Kumar as part-time chairman of HDFC Bank",
+        "link": "https://www.business-standard.com/industry/banking/rbi-approves-appointment-of-rajiv-kumar-as-part-time-chairman-of-hdfc-bank-126071501024_1.html"
+    },
+    "existing": {
+        "title": "RBI clears Rajiv Kumar's appointment as HDFC Bank part-time chairman",
+        "link": "https://www.business-standard.com/industry/banking/rbi-clears-rajiv-kumar-s-appointment-as-hdfc-bank-part-time-chairman-126071501153_1.html"
+    },
+    "similarity": 0.9034460513756892,
+    "msg": "Semantic duplicate detected. Skipping article."
+} {
+    "level": 30,
+    "time": 1784132355645,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+        "title": "Files relating to Kudankulam nuclear power plant exposed in data breach",
+        "link": "https://www.business-standard.com/technology/tech-news/files-relating-to-kudankulam-nuclear-power-plant-exposed-in-data-breach-126071500819_1.html"
+    },
+    "existing": {
+        "title": "Files relating to India’s largest nuclear power plant Kudankulam exposed in data breach",
+        "link": "https://www.livemint.com/news/india/files-relating-to-india-s-largest-nuclear-power-plant-kudankulam-exposed-in-data-breach-11784130660870.html"
+    },
+    "similarity": 0.9520561695098877,
+    "msg": "Semantic duplicate detected. Skipping article."
+} {
+    "level": 30,
+    "time": 1784132355792,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+        "title": "26 employees sue Meta over alleged use of AI to select workers for layoffs",
+        "link": "https://www.business-standard.com/world-news/26-employees-sue-meta-over-alleged-use-of-ai-to-select-workers-for-layoffs-126071500470_1.html"
+    },
+    "existing": {
+        "title": "Meta layoffs: 26 employees sue company over alleged AI bias targeting disabled workers",
+        "link": "https://www.livemint.com/companies/meta-layoffs-26-employees-sue-company-over-alleged-ai-bias-targeting-disabled-workers-11784048435595.html"
+    },
+    "similarity": 0.8678666195710459,
+    "msg": "Semantic duplicate detected. Skipping article."
+} {
+    "level": 30,
+    "time": 1784132355945,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+        "title": "Don't want E20 fuel? Buy 100% petrol, but pay more: Nitin Gadkari",
+        "link": "https://www.business-standard.com/economy/news/don-t-want-e20-fuel-buy-100-petrol-but-pay-more-nitin-gadkari-126071500345_1.html"
+    },
+    "existing": {
+        "title": "Don't want E20 fuel? Buy 100% petrol, but at a higher price, says Nitin Gadkari",
+        "link": "https://www.livemint.com/news/dont-want-e20-fuel-buy-100-petrol-but-at-a-higher-price-says-nitin-gadkari-11784111477861.html"
+    },
+    "similarity": 0.9729197170569462,
+    "msg": "Semantic duplicate detected. Skipping article."
+}

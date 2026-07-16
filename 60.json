@@ -1,0 +1,122 @@
+[
+  {
+    "level": 30,
+    "time": 1784192212152,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+      "title": "Final call! Last day for SBI Funds Management IPO. Check preview, GMP",
+      "link": "https://www.business-standard.com/markets/ipo/sbi-funds-management-ipo-gmp-at-16-last-day-to-apply-today-check-brokerage-review-126071600455_1.html"
+    },
+    "existing": {
+      "title": "SBI Funds Management IPO Day 3: Issue subscribed 11x so far. Check GMP, issue details, key dates. Apply or skip?",
+      "link": "https://www.livemint.com/market/ipo/sbi-funds-management-ipo-gmp-sbi-funds-management-ipo-subscription-status-sbi-funds-ipo-subscription-sbi-funds-ipo-gmp-11784169384404.html"
+    },
+    "similarity": 0.7800149363338211,
+    "msg": "Semantic duplicate detected. Skipping article."
+  },
+  {
+    "level": 30,
+    "time": 1784192212162,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+      "title": "SBI Funds Management's IPO fully subscribed on second day of bidding",
+      "link": "https://www.business-standard.com/markets/ipo/sbi-funds-management-s-ipo-fully-subscribed-on-second-day-of-bidding-126071500338_1.html"
+    },
+    "existing": {
+      "title": "SBI Funds Management IPO Day 3: Issue subscribed 11x so far. Check GMP, issue details, key dates. Apply or skip?",
+      "link": "https://www.livemint.com/market/ipo/sbi-funds-management-ipo-gmp-sbi-funds-management-ipo-subscription-status-sbi-funds-ipo-subscription-sbi-funds-ipo-gmp-11784169384404.html"
+    },
+    "similarity": 0.7198685884280148,
+    "msg": "Semantic duplicate detected. Skipping article."
+  },
+  {
+    "level": 30,
+    "time": 1784192212166,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+      "title": "SBI Funds Management IPO sails past full subscription; NIIs lead, QIBs lag",
+      "link": "https://www.business-standard.com/markets/ipo/sbi-funds-management-ipo-sails-past-full-subscription-niis-lead-qibs-lag-gmp-reviews-126071500419_1.html"
+    },
+    "existing": {
+      "title": "SBI Funds Management IPO Day 3: Issue subscribed 11x so far. Check GMP, issue details, key dates. Apply or skip?",
+      "link": "https://www.livemint.com/market/ipo/sbi-funds-management-ipo-gmp-sbi-funds-management-ipo-subscription-status-sbi-funds-ipo-subscription-sbi-funds-ipo-gmp-11784169384404.html"
+    },
+    "similarity": 0.6414167881012008,
+    "msg": "Semantic duplicate detected. Skipping article."
+  },
+  {
+    "level": 30,
+    "time": 1784192212195,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+      "title": "Alpine Texworld IPO kicks off today; GMP up 5%; should you place your bets?",
+      "link": "https://www.business-standard.com/markets/ipo/alpine-texworld-ipo-kicks-off-today-gmp-up-5-should-you-place-your-bets-126071400174_1.html"
+    },
+    "existing": {
+      "title": "Alpine Texaworld IPO Day 3: Issue fully subscribed on last day. Check GMP, other details - apply or not?",
+      "link": "https://www.livemint.com/market/ipo/alpine-texaworld-ipo-day-3-issue-fully-subscribed-on-last-day-check-gmp-other-details-apply-or-not-11784183364734.html"
+    },
+    "similarity": 0.6880040373804271,
+    "msg": "Semantic duplicate detected. Skipping article."
+  },
+  {
+    "level": 30,
+    "time": 1784192212229,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+      "title": "SBI Funds Management raises ₹2,663 cr from anchor investors ahead of IPO",
+      "link": "https://www.business-standard.com/markets/ipo/sbi-funds-management-raises-rs-2663-crore-anchor-allotment-ipo-126071400101_1.html"
+    },
+    "existing": {
+      "title": "SBI Funds Management IPO Day 3: Issue subscribed 11x so far. Check GMP, issue details, key dates. Apply or skip?",
+      "link": "https://www.livemint.com/market/ipo/sbi-funds-management-ipo-gmp-sbi-funds-management-ipo-subscription-status-sbi-funds-ipo-subscription-sbi-funds-ipo-gmp-11784169384404.html"
+    },
+    "similarity": 0.605567010745657,
+    "msg": "Semantic duplicate detected. Skipping article."
+  },
+  {
+    "level": 30,
+    "time": 1784192212283,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+      "title": "SBI Funds Management targets $12.24 billion valuation in India IPO",
+      "link": "https://www.business-standard.com/markets/ipo/sbi-funds-management-targets-12-24-billion-valuation-in-india-ipo-126070900028_1.html"
+    },
+    "existing": {
+      "title": "SBI Funds Management IPO Day 3: Issue subscribed 11x so far. Check GMP, issue details, key dates. Apply or skip?",
+      "link": "https://www.livemint.com/market/ipo/sbi-funds-management-ipo-gmp-sbi-funds-management-ipo-subscription-status-sbi-funds-ipo-subscription-sbi-funds-ipo-gmp-11784169384404.html"
+    },
+    "similarity": 0.6125303834604346,
+    "msg": "Semantic duplicate detected. Skipping article."
+  },
+  {
+    "level": 30,
+    "time": 1784192212320,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+      "title": "Cube Highways Trust plans ₹5,000 crore IPO, eyes broader investor base",
+      "link": "https://www.business-standard.com/markets/ipo/cube-highways-trust-plans-5-000-crore-ipo-eyes-broader-investor-base-126070500170_1.html"
+    },
+    "existing": {
+      "title": "Cube Highways Trust InvIT IPO price band set at  ₹151-152 per unit; check GMP, key dates, issue details",
+      "link": "https://www.livemint.com/market/ipo/cube-highways-trust-invit-ipo-price-band-set-at-rs-151-152-per-unit-check-gmp-key-dates-issue-details-11784181306975.html"
+    },
+    "similarity": 0.6250735893889421,
+    "msg": "Semantic duplicate detected. Skipping article."
+  },
+  {
+    "level": 30,
+    "time": 1784192212325,
+    "service": "news-ingestion-pipeline",
+    "incoming": {
+      "title": "Laser Power & Infra's ₹742 crore IPO to open for subscription on July 9",
+      "link": "https://www.business-standard.com/markets/ipo/laser-power-infra-rs-742-crore-ipo-to-open-for-subscription-on-july-9-126070400696_1.html"
+    },
+    "existing": {
+      "title": "Stellar Debut! Laser Power and Infra share price lists at  ₹250, a premium of 16.8% over IPO price",
+      "link": "https://www.livemint.com/market/stock-market-news/stellar-debut-laser-power-and-infra-share-price-lists-at-rs-250-a-premium-of-16-8-over-ipo-price-11784174635279.html"
+    },
+    "similarity": 0.6670838594809648,
+    "msg": "Semantic duplicate detected. Skipping article."
+  }
+]
